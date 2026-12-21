@@ -141,6 +141,41 @@
       "done": false,
       "date": null
     },
+    "prj-1": {
+      "title": "1–2단계: 프로젝트 받고, 메신저 2종을 같은 형식으로 정리",
+      "done": false,
+      "date": null
+    },
+    "prj-2": {
+      "title": "3–4단계: 4개 동시 추출, 인용 검사 0개",
+      "done": false,
+      "date": null
+    },
+    "prj-3": {
+      "title": "5단계: /ingest로 위키 생성, lint 문제 0건",
+      "done": false,
+      "date": null
+    },
+    "prj-4": {
+      "title": "6단계: 답변·메일·브리프·PPT 동시에 만들고 열어 보기",
+      "done": false,
+      "date": null
+    },
+    "prj-5": {
+      "title": "7단계: 새 기록 반영 후 취소선 이력 확인, diff와 denials 보기",
+      "done": false,
+      "date": null
+    },
+    "prj-6": {
+      "title": "8단계: 원본 보호 세 겹 확인",
+      "done": false,
+      "date": null
+    },
+    "prj-7": {
+      "title": "내 기록 하나(가짜로 바꾼 것)를 넣어 끝까지 돌려 보기",
+      "done": false,
+      "date": null
+    },
     "adv-a1": {
       "title": "A1: CLAUDE.md A/B 결과를 notes/claude-md-ab.md에 숫자로 남김",
       "done": false,

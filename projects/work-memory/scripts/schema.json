@@ -1,0 +1,7 @@
+{"type":"object","required":["source","summary","decisions","todos","changes","open_questions"],"properties":{
+ "source":{"type":"string"},
+ "summary":{"type":"string"},
+ "decisions":{"type":"array","items":{"type":"object","required":["date","text","quote"],"properties":{"date":{"type":"string"},"text":{"type":"string"},"who":{"type":"string"},"quote":{"type":"string"}}}},
+ "todos":{"type":"array","items":{"type":"object","required":["owner","task"],"properties":{"owner":{"type":"string"},"task":{"type":"string"},"due":{"type":"string"},"quote":{"type":"string"}}}},
+ "changes":{"type":"array","items":{"type":"object","required":["what","to","date"],"properties":{"what":{"type":"string"},"from":{"type":"string"},"to":{"type":"string"},"date":{"type":"string"},"quote":{"type":"string"}}}},
+ "open_questions":{"type":"array","items":{"type":"string"}}}}

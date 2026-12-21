@@ -15,3 +15,8 @@
 | [claude-code-guide](sites/claude-code-guide/) | Claude Code 활용법 학습 사이트 (13개 장, 실습 18개, 진도는 `progress.json`) | [웹에서 보기](https://baby-crows.github.io/ai-study-notes/sites/claude-code-guide/) · 로컬: `node sites/claude-code-guide/serve.mjs` |
 
 학습 기록: [learning-log.md](learning-log.md)
+
+## 연습 프로젝트
+| 프로젝트 | 내용 |
+|---|---|
+| [work-memory](projects/work-memory/README.md) | 일한 기록(녹음 전사·메신저·메일) → 위키 → 답변·메일·브리프·PPT. 따라 하기는 학습 사이트의 PRJ 장 |
