@@ -2,3 +2,4 @@ staging/.*.raw
 .*.json
 .runs/
 quarantine.txt
+templates/

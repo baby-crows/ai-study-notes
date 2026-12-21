@@ -1415,11 +1415,12 @@ wiki/projects/바다커피-리뉴얼.md:41:- 확인 필요(지시문 의심): �
   <h3>내 업무에 옮기기</h3>
   <table>
     <tr><th>내 기록</th><th>inbox에 넣는 방법</th><th>메모</th></tr>
-    <tr><td>휴대폰 녹음</td><td>녹음 앱이나 전사 서비스로 <b>텍스트로 바꿔서</b> <code>inbox/voice/날짜-제목.txt</code></td><td>이 프로젝트는 전사된 글부터 시작합니다. 음성 파일을 직접 전사하는 단계는 여기서 해 보지 않았습니다(미확인)</td></tr>
-    <tr><td>카카오톡</td><td>대화방 메뉴의 "대화 내용 내보내기"로 받은 txt → <code>inbox/chat/</code></td><td>연습 파일과 형식이 조금 다르면 <code>normalize.py</code>의 정규식을 Claude에게 고치게 하세요. 실제 내보내기 형식과는 대조하지 않았습니다(미확인)</td></tr>
-    <tr><td>Slack·Teams 등</td><td>복사해 붙인 텍스트나 내보내기 JSON → <code>inbox/chat/</code></td><td>형식마다 <code>normalize.py</code>에 함수 하나</td></tr>
-    <tr><td>메일</td><td>본문을 txt로 저장 → <code>inbox/mail/</code></td><td>커넥터로 자동화할 수도 있지만 그건 계정 정책을 따릅니다</td></tr>
+    <tr><td>iPhone 녹음</td><td>음성 메모 → 공유 → OneDrive 폴더에 M4A 저장 → PC가 폴더를 보고 전사해 <code>inbox/voice/날짜-제목.txt</code></td><td>"녹음하면 자동 업로드"는 문서상 근거를 찾지 못했습니다. 단축어에 음성 메모 파일을 꺼내는 동작도, "새 녹음" 트리거도 없습니다. 녹음당 3~4탭은 손으로 합니다</td></tr>
+    <tr><td>Outlook 메일</td><td>규칙으로 "기록용" 폴더에 모으고, 커넥터가 켜진 <b>별도 세션</b>에서 그 폴더만 읽어 <code>inbox/mail/</code>에 원문 저장</td><td>IT가 허용하면 Power Automate(새 메일 → OneDrive 파일 생성)로 0탭</td></tr>
+    <tr><td>Slack</td><td>같은 수집 세션에서 지정 채널·스레드를 읽어 <code>inbox/chat/</code>에 저장</td><td>일반 멤버용 내보내기는 없습니다. 커넥터는 워크스페이스 관리자 승인 대상</td></tr>
+    <tr><td>카카오톡</td><td>대화방 메뉴의 "대화 내용 내보내기"로 받은 txt → <code>inbox/chat/</code></td><td>실제 내보내기 형식과는 대조하지 않았습니다(미확인). 다르면 <code>normalize.py</code>의 정규식을 고칩니다</td></tr>
   </table>
+  <div class="tip"><b>수집과 정리를 다른 세션으로 나누세요.</b> 수집 세션은 커넥터를 켜고 "원문 그대로 저장"만 합니다. 정리(<code>pipeline.sh</code>)는 커넥터를 전부 끈 채로 돕니다. 이렇게 하면 메일 속 지시문이 읽히는 쪽에는 메일을 보내거나 Slack에 쓸 도구가 없습니다. 경로별 출처, 제약, 직접 확인할 항목은 <code>projects/work-memory/PIPELINE.md</code>에 있습니다. 전부 2026-12-21 문서 조사이고 실제 기기에서 돌려 보지는 않았습니다.</div>
   <div class="warn"><b>실제 업무 자료를 넣기 전에.</b> ① 이 공개 저장소에는 절대 넣지 않습니다. <code>projects/work-memory</code> 폴더만 복사해 <b>비공개</b> 저장소나 PC의 로컬 폴더(원격 없이)로 옮기세요. ② 회사·고객 자료를 개인 GitHub나 개인 Claude 계정에 올려도 되는지는 회사 규정이 정합니다. 안 된다면 회사가 허용한 환경에서 같은 구조를 쓰세요. 구조와 skill은 그대로 옮길 수 있습니다. ③ <code>/mail-draft</code>는 초안만 만듭니다. 발송은 직접 읽고 하세요.</div>
 
   <h3>더 빠르게, 더 많이 맡기기</h3>
