@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f6">
+<meta name="apple-mobile-web-app-title" content="Claude Code 가이드">
 <title>Claude Code 제대로 쓰기 — 학습 가이드</title>
 <style>
   :root {
@@ -37,7 +39,7 @@
   .hero p { color: var(--muted); margin: 0 0 20px; }
   section { padding-top: 44px; }
   section > h2 { font-size: 22px; margin: 0 0 4px; display: flex; gap: 10px; align-items: baseline; }
-  section > h2 .n { color: var(--accent); font-size: 15px; font-variant-numeric: tabular-nums; }
+  section > h2 .n { color: var(--accent); font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; }
   section > .lead { color: var(--muted); margin: 0 0 16px; }
   h3 { font-size: 16.5px; margin: 26px 0 8px; }
   p { margin: 8px 0; }
@@ -83,6 +85,7 @@
   nav a.done > span:last-child::after { content: " ✓"; color: var(--ok); }
   nav a.done { color: var(--muted); }
   body.hide-done nav a.done { display: none; }
+  .toc-toggle { display: none; }
   .navopt { display: flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--muted); margin: -10px 8px 14px; cursor: pointer; }
   .news-item { border-left: 3px solid var(--ok); padding: 6px 12px; margin: 10px 0; background: var(--panel); border-radius: 0 8px 8px 0; }
   .news-item .meta { font-size: 12px; color: var(--muted); }
@@ -90,7 +93,16 @@
     .layout { grid-template-columns: minmax(0, 1fr); }
     table { display: block; overflow-x: auto; }
     td:first-child { white-space: normal; }
-    nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+    nav { position: sticky; top: 0; z-index: 10; height: auto; max-height: 100vh; padding: 10px 16px 8px; border-right: 0; border-bottom: 1px solid var(--line); }
+    nav h1 { font-size: 15px; margin: 0 0 6px; padding-right: 84px; }
+    nav .sub { display: none; }
+    .progress-label { margin: 4px 0 2px; }
+    .toc-toggle { display: block; position: absolute; top: 8px; right: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+      border-radius: 6px; font: inherit; font-size: 13px; padding: 4px 10px; cursor: pointer; }
+    nav:not(.open) #toc, nav:not(.open) .navopt { display: none; }
+    nav.open { overflow-y: auto; }
+    nav.open .navopt { margin: 8px 8px 4px; }
+    html { scroll-padding-top: 90px; }
     main { padding: 24px 20px 80px; }
     .vs { grid-template-columns: 1fr; }
   }
@@ -99,6 +111,7 @@
 <body>
 <div class="layout">
 <nav>
+  <button class="toc-toggle" id="tocToggle" aria-expanded="false">목차 ▾</button>
   <h1>Claude Code 제대로 쓰기</h1>
   <div class="sub">읽고 → 따라 하고 → 체크하는 가이드</div>
   <div class="progress"><div id="bar"></div></div>
@@ -981,6 +994,20 @@ sections.forEach((s, i) => {
   const n = s.querySelector('h2 .n');
   a.innerHTML = `<span class="n">${n ? n.textContent : '•'}</span><span>${s.dataset.title}</span>`;
   toc.appendChild(a);
+});
+
+// 모바일 목차 열고 닫기
+const navEl = document.querySelector('nav'), tocBtn = document.getElementById('tocToggle');
+tocBtn.addEventListener('click', () => {
+  const open = navEl.classList.toggle('open');
+  tocBtn.setAttribute('aria-expanded', open); tocBtn.textContent = open ? '닫기 ▴' : '목차 ▾';
+});
+toc.addEventListener('click', e => {
+  const a = e.target.closest('a');
+  if (!a || !navEl.classList.contains('open')) return;
+  e.preventDefault();
+  navEl.classList.remove('open'); tocBtn.textContent = '목차 ▾'; tocBtn.setAttribute('aria-expanded', false);
+  requestAnimationFrame(() => { document.querySelector(a.hash).scrollIntoView(); history.replaceState(null, '', a.hash); });
 });
 
 // 현재 위치 강조
