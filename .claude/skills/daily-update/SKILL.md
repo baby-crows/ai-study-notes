@@ -11,6 +11,12 @@ description: Claude Code 공식 변경 기록과 문서를 확인해 학습 사�
 - `sites/claude-code-guide/updates.json`을 읽는다: `last_changelog_version`(마지막으로 반영한 버전), `watched_docs`(지켜보는 문서와 마지막 sha256), `last_checked`.
 - 오늘 날짜(로컬 시간)를 확인한다. 같은 날 이미 실행했으면(`last_checked`가 오늘이고 열린 `update/오늘` PR이 있으면) 멈춘다.
 
+## 0-1. 자동 수집분 정리
+- GitHub Actions(`.github/workflows/daily-update.yml`)가 매일 원문을 그대로 넣어 `update/날짜` PR을 연다. 이때 `updates.json`에 `pending_translation`(번역 전 버전)과 `pending_doc_review`(내용이 바뀐 문서)가 쌓인다.
+- `pending_translation`의 버전은 `index.html`에서 `data-pending="1"`인 `.news-item`이다. 아래 1번 기준으로 항목을 고르고 한국어로 다시 쓴 뒤 `data-pending`과 "자동 수집(원문, 번역 전)" 문구를 지운다.
+- `pending_doc_review`의 문서는 아래 2번처럼 관련 장과 대조한다. 끝나면 두 목록을 비운다.
+- 열린 `update/` PR이 있으면 새 브랜치를 만들지 말고 그 브랜치에 이어서 커밋한다.
+
 ## 1. 변경 기록 확인
 - `https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md`를 받는다. `## <버전>` 제목 단위로 나뉜다.
 - `last_changelog_version`보다 새 버전만 고른다. "Bug fixes and reliability improvements"뿐인 버전은 건너뛴다.

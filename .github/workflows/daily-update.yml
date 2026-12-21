@@ -1,0 +1,44 @@
+name: Daily update
+# 매일 Claude Code 변경 기록과 지켜보는 문서를 확인하고, 새 내용이 있으면 PR을 연다.
+# main에는 직접 쓰지 않는다. 사람이 PR을 보고 합친다.
+on:
+  schedule:
+    - cron: "17 22 * * *"   # 매일 07:17 한국 시간
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 확인하고 파일 고치기
+        run: python3 .github/scripts/check_updates.py
+      - name: 브랜치와 PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f summary.md ] || { echo "변경 없음"; exit 0; }
+          day=$(TZ=Asia/Seoul date +%F)
+          branch="update/$day"
+          body="$(cat summary.md)"; rm summary.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add sites/claude-code-guide/index.html sites/claude-code-guide/updates.json
+          git commit -m "Daily update $day (자동 수집, 번역 전)"
+          git push --force origin "$branch"
+          if gh pr view "$branch" --json number >/dev/null 2>&1; then
+            echo "PR이 이미 있음"
+          elif ! gh pr create --base main --head "$branch" --title "Daily update $day" --body "$body"; then
+            # 저장소 설정에서 Actions의 PR 생성이 꺼져 있으면 여기로 온다. 이슈로 알린다.
+            gh issue create --title "Daily update $day: PR을 직접 열어 주세요" \
+              --body "$body"$'\n\n'"https://github.com/${{ github.repository }}/compare/main...$branch"
+          fi
