@@ -3,108 +3,146 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#faf9f6">
+<meta name="theme-color" content="#fbfbf8">
 <meta name="apple-mobile-web-app-title" content="Claude Code 가이드">
 <title>Claude Code 제대로 쓰기 — 학습 가이드</title>
 <style>
+  /* Workbook style: paper, ink, one signal colour, hard rules, no rounded cards. */
   :root {
-    --bg: #faf9f6; --panel: #ffffff; --ink: #1f1e1c; --muted: #6b6860; --line: #e5e2da;
-    --accent: #c2593a; --accent-soft: #f6e7e0; --code-bg: #f1efe9; --ok: #2f7d57; --warn-bg: #fff4d6; --warn-line: #e0b84a;
+    --bg: #fbfbf8; --panel: #fbfbf8; --ink: #111111; --muted: #5c5c57; --line: #111111; --hair: #d9d8d2;
+    --accent: #0047ff; --accent-soft: transparent; --code-bg: #f0efe9; --ok: #0a7a3d; --warn: #b3261e;
+    --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1b1a18; --panel: #242320; --ink: #ecebe6; --muted: #a09c92; --line: #38362f;
-      --accent: #e58a6b; --accent-soft: #3a2a23; --code-bg: #2d2b27; --ok: #6fc79b; --warn-bg: #3a3220; --warn-line: #8f7a35;
-    }
+    :root { --bg: #121212; --panel: #121212; --ink: #ecebe6; --muted: #9c9b94; --line: #ecebe6; --hair: #34342f;
+      --accent: #7aa2ff; --code-bg: #1d1d1b; --ok: #5fcf8f; --warn: #ff8a80; }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 16px; }
-  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.7;
-    font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; font-size: 15.5px; }
-  .layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); min-height: 100vh; }
-  nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 24px 16px; border-right: 1px solid var(--line); background: var(--panel); }
-  nav h1 { font-size: 17px; margin: 0 0 4px; }
-  nav .sub { color: var(--muted); font-size: 12.5px; margin-bottom: 16px; }
-  .progress { height: 6px; background: var(--code-bg); border-radius: 3px; overflow: hidden; }
-  .progress > div { height: 100%; width: 0; background: var(--ok); transition: width .3s; }
-  .progress-label { font-size: 12px; color: var(--muted); margin: 6px 0 18px; }
-  nav .group { font-size: 11.5px; letter-spacing: .06em; color: var(--muted); margin: 16px 8px 6px; text-transform: uppercase; }
-  nav a { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; color: var(--ink); text-decoration: none; font-size: 14px; }
-  nav a:hover { background: var(--code-bg); }
-  nav a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-  nav a .n { color: var(--muted); font-size: 12px; min-width: 18px; font-variant-numeric: tabular-nums; }
-  main { padding: 40px 48px 120px; max-width: 900px; }
-  main { word-break: keep-all; overflow-wrap: anywhere; }
-  .hero h2 { font-size: 27px; line-height: 1.35; margin: 0 0 10px; text-wrap: balance; }
-  .hero p { color: var(--muted); margin: 0 0 20px; }
-  section { padding-top: 44px; }
-  section > h2 { font-size: 22px; margin: 0 0 4px; display: flex; gap: 10px; align-items: baseline; }
-  section > h2 .n { color: var(--accent); font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; }
-  section > .lead { color: var(--muted); margin: 0 0 16px; }
-  h3 { font-size: 16.5px; margin: 26px 0 8px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.72; font-size: 15.5px;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  ::selection { background: var(--accent); color: #fff; }
+  .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+
+  /* sidebar */
+  nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 28px 20px; border-right: 1px solid var(--line); background: var(--bg); }
+  nav h1 { font-size: 15px; letter-spacing: -.01em; margin: 0 0 2px; }
+  nav .sub { font-family: var(--mono); color: var(--muted); font-size: 11px; margin-bottom: 18px; }
+  .progress { height: 4px; background: var(--hair); }
+  .progress > div { height: 100%; width: 0; background: var(--ink); transition: width .3s; }
+  .progress-label { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); margin: 6px 0 18px; }
+  nav .group { font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--muted); margin: 18px 0 4px; text-transform: uppercase;
+    border-top: 1px solid var(--hair); padding-top: 10px; }
+  nav a { display: flex; gap: 10px; align-items: baseline; padding: 3px 0; color: var(--ink); text-decoration: none; font-size: 13.5px; }
+  nav a:hover { color: var(--accent); }
+  nav a.active { color: var(--accent); font-weight: 600; }
+  nav a.active .n { color: var(--accent); }
+  nav a .n { font-family: var(--mono); color: var(--muted); font-size: 11px; min-width: 26px; }
+
+  /* content */
+  main { padding: 56px 64px 140px; max-width: 880px; word-break: keep-all; overflow-wrap: anywhere; }
+  .hero { padding-bottom: 4px; }
+  .hero h2 { font-size: 34px; line-height: 1.25; letter-spacing: -.025em; margin: 0 0 14px; text-wrap: balance; font-weight: 800; }
+  .hero p { color: var(--muted); margin: 0 0 22px; max-width: 60ch; }
+  section { padding-top: 64px; }
+  section > h2 { font-size: 24px; letter-spacing: -.02em; margin: 0 0 6px; display: flex; gap: 14px; align-items: baseline; font-weight: 800;
+    border-top: 2px solid var(--line); padding-top: 14px; }
+  section > h2 .n { font-family: var(--mono); color: var(--accent); font-size: 13px; font-weight: 600; white-space: nowrap; flex: none; }
+  section > .lead { color: var(--muted); margin: 0 0 20px; max-width: 62ch; }
+  h3 { font-size: 16px; margin: 32px 0 8px; letter-spacing: -.01em; }
   p { margin: 8px 0; }
   ul, ol { padding-left: 22px; margin: 8px 0; }
   li { margin: 4px 0; }
-  code { background: var(--code-bg); padding: 1px 6px; border-radius: 4px; font-family: "Cascadia Code", Consolas, monospace; font-size: 13.5px; }
-  .code { position: relative; margin: 12px 0; }
-  .code .tag { position: absolute; top: 8px; left: 12px; font-size: 11px; color: var(--muted); letter-spacing: .04em; }
-  pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 30px 14px 14px; margin: 0; overflow-x: auto;
-    font-family: "Cascadia Code", Consolas, monospace; font-size: 13.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
-  .copy { position: absolute; top: 6px; right: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--muted);
-    border-radius: 5px; font-size: 12px; padding: 2px 9px; cursor: pointer; font-family: inherit; }
-  .copy:hover { color: var(--accent); border-color: var(--accent); }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 12px 0; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0; }
-  .grid .card { margin: 0; }
-  .card h4 { margin: 0 0 4px; font-size: 14.5px; }
-  .card p { margin: 0; color: var(--muted); font-size: 14px; }
-  .tip, .warn { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 14.5px; }
-  .warn { border-color: var(--warn-line); background: var(--warn-bg); }
-  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
-  .vs > div { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; background: var(--panel); font-size: 14.5px; }
-  .vs .label { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
-  .vs .bad .label { color: #b4483b; } .vs .good .label { color: var(--ok); }
-  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14.5px; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  li::marker { color: var(--muted); }
+  b, strong { font-weight: 700; }
+  code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: 1px 5px; }
+
+  /* code blocks */
+  .code { position: relative; margin: 14px 0; border: 1px solid var(--line); }
+  .code .tag { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); padding: 5px 12px; border-bottom: 1px solid var(--hair); }
+  pre { background: var(--code-bg); margin: 0; padding: 12px 14px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.6;
+    white-space: pre-wrap; word-break: break-word; }
+  .copy { position: absolute; top: 3px; right: 6px; border: 0; background: none; color: var(--muted); font-family: var(--mono); font-size: 11px;
+    padding: 2px 6px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  .copy:hover { color: var(--accent); }
+
+  /* blocks: ruled, not carded */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; margin: 16px 0; border-top: 1px solid var(--line); }
+  .card { border-top: 1px solid var(--line); padding: 12px 0; margin: 14px 0; }
+  .grid .card { margin: 0; border-top: 0; border-bottom: 1px solid var(--hair); padding: 12px 16px 12px 0; }
+  .card h4 { margin: 0 0 4px; font-size: 14px; font-weight: 700; }
+  .card p { margin: 0; color: var(--ink); font-size: 14.5px; }
+  .tip, .warn { border-left: 3px solid var(--ink); padding: 2px 0 2px 14px; margin: 18px 0; font-size: 14.5px; }
+  .tip::before, .warn::before { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; color: var(--muted); }
+  .tip::before { content: "NOTE"; }
+  .warn { border-color: var(--warn); }
+  .warn::before { content: "CAUTION"; color: var(--warn); }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 14px 0; border: 1px solid var(--line); }
+  .vs > div { padding: 12px 16px; font-size: 14.5px; }
+  .vs > div + div { border-left: 1px solid var(--line); }
+  .vs .label { font-family: var(--mono); font-size: 11px; font-weight: 600; margin-bottom: 4px; }
+  .vs .bad .label { color: var(--warn); } .vs .good .label { color: var(--ok); }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--hair); vertical-align: top; }
+  th { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: .03em; border-bottom: 1px solid var(--line); }
   td:first-child { white-space: nowrap; }
-  .todo { list-style: none; padding: 0; }
-  .todo li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; margin: 6px 0; background: var(--panel); }
-  .todo input { margin-top: 6px; accent-color: var(--ok); width: 16px; height: 16px; flex: none; }
-  .todo li.done span { color: var(--muted); text-decoration: line-through; }
-  .level { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); margin-left: 6px; }
-  .src { font-size: 12.5px; color: var(--muted); margin: 14px 0 4px; }
+  .level { font-size: 11px; font-weight: 700; white-space: nowrap; padding: 1px 6px; border: 1px solid currentColor; color: var(--accent); margin-left: 6px; vertical-align: 2px; }
+
+  /* practice checklist */
+  .todo { list-style: none; padding: 0; margin: 18px 0 0; border-top: 1px solid var(--line); counter-reset: ex; }
+  .todo li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; margin: 0; border-bottom: 1px solid var(--hair); counter-increment: ex; }
+  .todo li::before { content: "EX " counter(ex, decimal-leading-zero); font-family: var(--mono); font-size: 11px; color: var(--muted); padding-top: 4px; min-width: 40px; }
+  .todo input { appearance: none; -webkit-appearance: none; margin: 4px 0 0; width: 16px; height: 16px; flex: none; border: 1.5px solid var(--ink); background: var(--bg); cursor: pointer; display: grid; place-content: center; }
+  .todo input:checked { background: var(--ink); }
+  .todo input:checked::after { content: ""; width: 8px; height: 4px; border: solid var(--bg); border-width: 0 0 2px 2px; transform: rotate(-45deg) translate(1px, -1px); }
+  .todo input:focus-visible, .copy:focus-visible, nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .todo li.done span { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+
+  .src { font-family: var(--mono); font-size: 11px; color: var(--muted); margin: 18px 0 4px; }
   .src a { color: var(--muted); }
-  /* 완료한 장 접기 */
+
+  /* finished chapters fold */
   section.completed.folded > :not(h2) { display: none; }
   section.completed > h2 { cursor: pointer; }
-  section.completed > h2::after { content: "✓ 완료 · 펼치기"; font-size: 12.5px; font-weight: 600; color: var(--ok); margin-left: auto; }
-  section.completed:not(.folded) > h2::after { content: "✓ 완료 · 접기"; }
-  section.completed.folded { padding-top: 14px; opacity: .75; }
+  section.completed > h2::after { content: "DONE · 펼치기"; font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--ok); margin-left: auto; }
+  section.completed:not(.folded) > h2::after { content: "DONE · 접기"; }
+  section.completed.folded { padding-top: 20px; }
+  section.completed.folded > h2 { color: var(--muted); font-size: 17px; border-top-width: 1px; }
   body.hide-done section.completed { display: none; }
-  nav a.done > span:last-child::after { content: " ✓"; color: var(--ok); }
   nav a.done { color: var(--muted); }
+  nav a.done > span:last-child::after { content: " ✓"; color: var(--ok); }
   body.hide-done nav a.done { display: none; }
+  .navopt { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); margin: -8px 0 6px; cursor: pointer; }
+  .navopt input { accent-color: var(--ink); margin: 0; }
+
+  .news-item { border-top: 1px solid var(--hair); padding: 10px 0 4px; margin: 0; }
+  .news-item:first-child { border-top: 1px solid var(--line); }
+  .news-item .meta { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .news-item ul { margin-top: 4px; }
+
   .toc-toggle { display: none; }
-  .navopt { display: flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--muted); margin: -10px 8px 14px; cursor: pointer; }
-  .news-item { border-left: 3px solid var(--ok); padding: 6px 12px; margin: 10px 0; background: var(--panel); border-radius: 0 8px 8px 0; }
-  .news-item .meta { font-size: 12px; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .progress > div { transition: none; } }
   @media (max-width: 820px) {
     .layout { grid-template-columns: minmax(0, 1fr); }
-    table { display: block; overflow-x: auto; }
-    td:first-child { white-space: normal; }
     nav { position: sticky; top: 0; z-index: 10; height: auto; max-height: 100vh; padding: 10px 16px 8px; border-right: 0; border-bottom: 1px solid var(--line); }
-    nav h1 { font-size: 15px; margin: 0 0 6px; padding-right: 84px; }
+    nav h1 { font-size: 14px; margin: 0 0 6px; padding-right: 84px; }
     nav .sub { display: none; }
     .progress-label { margin: 4px 0 2px; }
-    .toc-toggle { display: block; position: absolute; top: 8px; right: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
-      border-radius: 6px; font: inherit; font-size: 13px; padding: 4px 10px; cursor: pointer; }
+    .toc-toggle { display: block; position: absolute; top: 7px; right: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+      font-family: inherit; font-size: 13px; padding: 4px 10px; cursor: pointer; }
     nav:not(.open) #toc, nav:not(.open) .navopt { display: none; }
     nav.open { overflow-y: auto; }
-    nav.open .navopt { margin: 8px 8px 4px; }
+    nav.open .navopt { margin: 10px 0 4px; }
     html { scroll-padding-top: 90px; }
-    main { padding: 24px 20px 80px; }
+    main { padding: 28px 20px 96px; }
+    .hero h2 { font-size: 26px; }
+    section { padding-top: 48px; }
+    section > h2 { font-size: 21px; }
     .vs { grid-template-columns: 1fr; }
+    .vs > div + div { border-left: 0; border-top: 1px solid var(--line); }
+    table { display: block; overflow-x: auto; }
+    td:first-child { white-space: normal; }
   }
 </style>
 </head>
@@ -113,7 +151,7 @@
 <nav>
   <button class="toc-toggle" id="tocToggle" aria-expanded="false">목차 ▾</button>
   <h1>Claude Code 제대로 쓰기</h1>
-  <div class="sub">읽고 → 따라 하고 → 체크하는 가이드</div>
+  <div class="sub">WORKBOOK · 읽고, 따라 하고, 체크하기</div>
   <div class="progress"><div id="bar"></div></div>
   <div class="progress-label" id="barLabel">실습 0 / 0 완료</div>
   <label class="navopt"><input type="checkbox" id="hideDone"> 완료한 장 목록에서 숨기기</label>
@@ -132,7 +170,7 @@
 
 <!-- 새 소식: 매일 업데이트 작업이 이 목록 맨 위에 항목을 추가한다. 항목마다 버전·출처·확인 날짜 필수. -->
 <section id="news" data-group="새 소식" data-title="새 소식">
-  <h2><span class="n">★</span>새 소식</h2>
+  <h2><span class="n">NEWS</span>새 소식</h2>
   <p class="lead">Claude Code 공식 변경 기록(CHANGELOG)과 공식 문서에서 학습에 의미 있는 것만 골라 매일 추가합니다. 최신이 위.</p>
   <div id="news-list">
     <div class="news-item">
@@ -188,8 +226,8 @@
   <h2><span class="n">02</span>요청하는 법</h2>
   <p class="lead">신입 동료에게 일을 넘길 때처럼: 목표·맥락·완료 기준.</p>
   <div class="vs">
-    <div class="bad"><div class="label">✗ 모호한 요청</div>레퍼런스 리포트 좀 고쳐줘</div>
-    <div class="good"><div class="label">✓ 좋은 요청</div><code>@reports/weekly/report.html</code>의 3번 사례 표가 모바일(375px)에서 깨져. 원인 찾아서 고치고, 미리보기로 모바일 화면 스크린샷 보여줘. 다른 섹션 스타일은 건드리지 마.</div>
+    <div class="bad"><div class="label">BEFORE — 모호한 요청</div>레퍼런스 리포트 좀 고쳐줘</div>
+    <div class="good"><div class="label">AFTER — 좋은 요청</div><code>@reports/weekly/report.html</code>의 3번 사례 표가 모바일(375px)에서 깨져. 원인 찾아서 고치고, 미리보기로 모바일 화면 스크린샷 보여줘. 다른 섹션 스타일은 건드리지 마.</div>
   </div>
   <h3>잘 통하는 요소</h3>
   <ul>
