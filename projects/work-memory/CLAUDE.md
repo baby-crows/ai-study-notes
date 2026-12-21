@@ -7,6 +7,7 @@
 - `staging/` 원본 1개당 추출 결과 JSON 1개. 병렬로 만들어도 서로 안 겹친다.
 - `wiki/` 사람이 읽는 지식. `projects/<이름>.md`, `people/<이름>.md`, `decisions.md`, `todo.md`, `log.md`
 - `out/` 산출물(메일 초안, HTML 브리프, PPT)
+- `templates/` 내 PPT 템플릿과 장표 라이브러리. git에 올라가지 않는다(로컬 전용).
 
 ## 위키 규칙
 - 모든 사실 뒤에 출처를 붙인다: `[src: inbox/chat/kakao-바다커피TF.txt 12-19]`
