@@ -1,11 +1,24 @@
 {
   "permissions": {
-    "deny": ["Edit(./inbox/**)"]
+    "deny": [
+      "Edit(./inbox/**)",
+      "Edit(./.claude/**)",
+      "Edit(./scripts/**)",
+      "Edit(./CLAUDE.md)",
+      "Read(./.env*)",
+      "WebFetch",
+      "WebSearch",
+      "mcp__*",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(git push *)",
+      "Bash(rm *)"
+    ]
   },
   "hooks": {
     "PreToolUse": [
       { "matcher": "Edit|Write",
-        "hooks": [ { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect-inbox.sh", "onFailure": "block" } ] }
+        "hooks": [ { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-paths.sh", "onFailure": "block" } ] }
     ]
   }
 }
