@@ -1,0 +1,153 @@
+{
+ "id": "flow4_activities",
+ "page": 18,
+ "src": "a",
+ "name": "4단계 흐름: 단계별 활동과 담당",
+ "use_when": "일이 시간 순서로 4단계로 진행되고, 단계마다 하는 일과 담당을 보여 줄 때. 3단계 끝에 결정 시점(마일스톤) 하나를 표시할 수 있다. 마지막 4단계는 결정 이후의 일이라 진한 색으로 구분된다.",
+ "not_for": "단계가 4개가 아닐 때, 날짜별 간트 일정(막대 길이로 기간을 보여야 할 때), 순환 구조",
+ "slots": {
+  "title": {
+   "shape": 2,
+   "max": 60,
+   "desc": "결론 문장"
+  },
+  "head": {
+   "shape": 24,
+   "max": 26,
+   "desc": "흐름 전체의 이름"
+  },
+  "row_act": {
+   "shape": 22,
+   "max": 6,
+   "desc": "활동 줄 이름(예: 주요 활동)"
+  },
+  "row_owner": {
+   "shape": 26,
+   "max": 6,
+   "desc": "담당 줄 이름(예: 담당)"
+  },
+  "step1": {
+   "shape": 27,
+   "max": 12,
+   "desc": "1단계 이름"
+  },
+  "step1_acts": {
+   "shape": 65,
+   "type": "list",
+   "max": 40,
+   "lines": 4,
+   "lines_hint": 2,
+   "desc": "1단계에서 하는 일 2~4줄"
+  },
+  "step1_owner": {
+   "shape": 29,
+   "type": "list",
+   "max": 18,
+   "lines": 2,
+   "lines_hint": 2,
+   "desc": "1단계 담당 1~2줄"
+  },
+  "step2": {
+   "shape": 44,
+   "max": 12,
+   "desc": "2단계 이름"
+  },
+  "step2_acts": {
+   "shape": 108,
+   "type": "list",
+   "max": 40,
+   "lines": 4,
+   "lines_hint": 2,
+   "desc": "2단계에서 하는 일 2~4줄"
+  },
+  "step3": {
+   "shape": 13,
+   "max": 12,
+   "desc": "3단계 이름"
+  },
+  "step3_acts": {
+   "shape": 45,
+   "type": "list",
+   "max": 40,
+   "lines": 4,
+   "lines_hint": 2,
+   "desc": "3단계에서 하는 일 2~4줄"
+  },
+  "step3_owner": {
+   "shape": 31,
+   "type": "list",
+   "max": 18,
+   "lines": 2,
+   "lines_hint": 2,
+   "desc": "3단계 담당 1~2줄"
+  },
+  "step4": {
+   "shape": 80,
+   "max": 12,
+   "desc": "4단계 이름"
+  },
+  "step4_acts": {
+   "shape": 106,
+   "type": "list",
+   "max": 40,
+   "lines": 4,
+   "lines_hint": 2,
+   "desc": "4단계에서 하는 일 2~4줄"
+  },
+  "step4_owner": {
+   "shape": 86,
+   "type": "list",
+   "max": 18,
+   "lines": 2,
+   "lines_hint": 2,
+   "desc": "4단계 담당 1~2줄"
+  },
+  "step2_note": {
+   "shape": 7,
+   "max": 40,
+   "desc": "2단계 담당 자리의 강조 상자: 눈여겨볼 사실 하나",
+   "required": false
+  },
+  "dur1": {
+   "shape": 40,
+   "max": 6,
+   "desc": "1단계 기간(예: 2주)",
+   "required": false
+  },
+  "dur2": {
+   "shape": 42,
+   "max": 6,
+   "desc": "2단계 기간",
+   "required": false
+  },
+  "dur3": {
+   "shape": 90,
+   "max": 6,
+   "desc": "3단계 기간",
+   "required": false
+  },
+  "milestone": {
+   "shape": 103,
+   "max": 6,
+   "desc": "3단계 끝의 결정 시점 이름",
+   "required": false
+  },
+  "loop_note": {
+   "shape": 21,
+   "max": 20,
+   "desc": "1~3단계 위의 되풀이 설명",
+   "required": false
+  },
+  "footnote": {
+   "shape": 39,
+   "max": 200,
+   "desc": "각주",
+   "required": false
+  },
+  "source": {
+   "shape": 5,
+   "max": 60,
+   "desc": "자료: ..."
+  }
+ }
+}

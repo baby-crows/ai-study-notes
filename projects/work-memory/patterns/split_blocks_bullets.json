@@ -1,0 +1,58 @@
+{
+ "id": "split_blocks_bullets",
+ "page": 36,
+ "src": "a",
+ "name": "왼쪽 구성 블록 4개 + 오른쪽 설명 3개 (셋째 강조)",
+ "use_when": "무언가가 4개 요소로 이루어져 있음을 왼쪽에 블록으로 보이고, 오른쪽에 그 의미를 3개로 풀 때. 왼쪽 강조 블록(block_hot)과 오른쪽 셋째 설명이 짝을 이뤄 강조되므로, 가장 하고 싶은 말을 셋째에 둔다.",
+ "not_for": "요소가 4개가 아닐 때, 강조할 요소가 없을 때",
+ "slots": {
+  "title": {
+   "shape": 2,
+   "max": 60,
+   "desc": "결론 문장"
+  },
+  "left_head": {
+   "shape": 55,
+   "max": 22,
+   "desc": "왼쪽 소제목"
+  },
+  "right_head": {
+   "shape": 76,
+   "max": 22,
+   "desc": "오른쪽 소제목"
+  },
+  "block_main": {
+   "shape": 10,
+   "max": 18,
+   "desc": "가장 큰 블록(중심 요소)"
+  },
+  "block_side": {
+   "shape": 13,
+   "max": 14,
+   "desc": "오른쪽 위 블록"
+  },
+  "block_hot": {
+   "shape": 12,
+   "max": 16,
+   "desc": "강조 블록(파란 테두리)"
+  },
+  "block_base": {
+   "shape": 7,
+   "max": 16,
+   "desc": "맨 아래 바닥 블록(전제·환경)"
+  },
+  "points": {
+   "shape": 77,
+   "type": "list",
+   "max": 58,
+   "lines": 3,
+   "lines_hint": 2,
+   "desc": "설명 3줄. 셋째 줄이 강조 블록과 짝"
+  },
+  "source": {
+   "shape": 3,
+   "max": 60,
+   "desc": "자료: ..."
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "id": "pillars3",
+ "page": 19,
+ "src": "a",
+ "name": "원칙 3개: 한 줄 선언 → 구체 내용",
+ "use_when": "방향·원칙·기둥이 3개이고, 각각을 짧은 선언(왼쪽 상자)과 구체 실행 내용(오른쪽)으로 풀 때. 인과나 비교가 아니라 '무엇을 할 것인가'의 나열.",
+ "not_for": "항목 간 순서나 대비가 중요할 때, 3개가 아닐 때",
+ "slots": {
+  "title": {
+   "shape": 2,
+   "max": 60,
+   "desc": "결론 문장"
+  },
+  "pillar1": {
+   "shape": 18,
+   "max": 28,
+   "desc": "1번째 원칙의 한 줄 선언"
+  },
+  "pillar2": {
+   "shape": 21,
+   "max": 28,
+   "desc": "2번째 원칙의 한 줄 선언"
+  },
+  "pillar3": {
+   "shape": 25,
+   "max": 28,
+   "desc": "3번째 원칙의 한 줄 선언"
+  },
+  "detail1": {
+   "shape": 44,
+   "type": "list",
+   "max": 55,
+   "lines": 3,
+   "lines_hint": 2,
+   "desc": "1번째 원칙의 구체 내용 2~3줄"
+  },
+  "detail2": {
+   "shape": 45,
+   "type": "list",
+   "max": 55,
+   "lines": 3,
+   "lines_hint": 2,
+   "desc": "2번째 원칙의 구체 내용 2~3줄"
+  },
+  "detail3": {
+   "shape": 46,
+   "type": "list",
+   "max": 55,
+   "lines": 3,
+   "lines_hint": 2,
+   "desc": "3번째 원칙의 구체 내용 2~3줄"
+  },
+  "source": {
+   "shape": 16,
+   "max": 60,
+   "desc": "자료: ..."
+  }
+ }
+}

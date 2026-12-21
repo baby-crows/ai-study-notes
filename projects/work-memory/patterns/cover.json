@@ -1,0 +1,22 @@
+{
+ "id": "cover",
+ "page": 1,
+ "src": "b",
+ "name": "표지",
+ "use_when": "덱의 첫 장",
+ "slots": {
+  "title": {
+   "shape": 12,
+   "max": 30,
+   "desc": "덱 제목(2줄 이내)"
+  },
+  "date": {
+   "shape": 14,
+   "max": 24,
+   "desc": "날짜 또는 문서 종류"
+  }
+ },
+ "drop": [
+  11
+ ]
+}

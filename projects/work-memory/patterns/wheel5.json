@@ -1,0 +1,83 @@
+{
+ "id": "wheel5",
+ "page": 53,
+ "src": "a",
+ "name": "5조각 바퀴: 중심 목표와 구성 요소 5개",
+ "use_when": "하나의 목표(가운데)가 서로 맞물린 구성 요소 5개로 이루어져 있음을 보일 때. 오른쪽 위 조각이 진하게 강조되므로 출발점이 되는 요소를 piece2에 둔다. 조각마다 바깥에 한 줄 설명.",
+ "not_for": "요소가 5개가 아닐 때, 요소 사이에 순서가 있을 때(그때는 흐름), 중심 목표가 없을 때",
+ "drop": [
+  4
+ ],
+ "slots": {
+  "title": {
+   "shape": 2,
+   "max": 60,
+   "desc": "결론 문장"
+  },
+  "subtitle": {
+   "shape": 3,
+   "max": 34,
+   "desc": "부제"
+  },
+  "hub": {
+   "shape": 174,
+   "max": 12,
+   "desc": "가운데 목표"
+  },
+  "piece1": {
+   "shape": 180,
+   "max": 8,
+   "desc": "왼쪽 위 조각"
+  },
+  "piece1_note": {
+   "shape": 11,
+   "max": 42,
+   "desc": "왼쪽 위 조각 설명"
+  },
+  "piece2": {
+   "shape": 175,
+   "max": 6,
+   "desc": "오른쪽 위 조각(강조)"
+  },
+  "piece2_note": {
+   "shape": 7,
+   "max": 45,
+   "desc": "오른쪽 위 조각 설명"
+  },
+  "piece3": {
+   "shape": 177,
+   "max": 12,
+   "desc": "오른쪽 아래 조각"
+  },
+  "piece3_note": {
+   "shape": 8,
+   "max": 34,
+   "desc": "오른쪽 아래 조각 설명"
+  },
+  "piece4": {
+   "shape": 176,
+   "max": 14,
+   "desc": "아래 조각"
+  },
+  "piece4_note": {
+   "shape": 9,
+   "max": 42,
+   "desc": "아래 조각 설명"
+  },
+  "piece5": {
+   "shape": 179,
+   "max": 10,
+   "desc": "왼쪽 조각"
+  },
+  "piece5_note": {
+   "shape": 10,
+   "max": 22,
+   "desc": "왼쪽 조각 설명"
+  },
+  "source": {
+   "shape": 12,
+   "max": 60,
+   "desc": "자료: ..."
+  }
+ }
+}

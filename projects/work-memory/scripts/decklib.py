@@ -3,10 +3,12 @@
 
   python3 scripts/decklib.py dump <덱.pptx> <쪽번호...>         도형 트리(id, 종류, 위치, 글자)를 본다
   python3 scripts/decklib.py add  <덱.pptx> <패턴정의.json>      장표 하나를 라이브러리에 패턴으로 등록한다
+  python3 scripts/decklib.py rebuild a=<덱A.pptx> b=<덱B.pptx>   patterns/의 정의대로 라이브러리를 처음부터 다시 만든다
   python3 scripts/decklib.py list                               등록된 패턴과 칸(slot)을 본다
   python3 scripts/decklib.py fill <plan.json> <결과.pptx>        계획대로 패턴을 복제해 채운다
 
 라이브러리는 templates/library.pptx + templates/library.json 이고 git에 올라가지 않는다.
+패턴 정의(patterns/*.json)는 git에 있다. 원본 덱만 있으면 rebuild로 라이브러리를 다시 만들 수 있다.
 등록할 때 칸으로 지정하지 않은 글자는 전부 지우고 그림은 뺀다(원본 내용이 남지 않게).
 """
 import copy, json, pathlib, re, sys
@@ -278,6 +280,14 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "dump": dump(sys.argv[2], [int(x) for x in sys.argv[3:]])
     elif cmd == "add": add(sys.argv[2], sys.argv[3])
+    elif cmd == "rebuild":
+        srcs = dict(a.split("=", 1) for a in sys.argv[2:]); idx = json.loads(pathlib.Path("patterns/_index.json").read_text(encoding="utf-8"))
+        for f in (LIB, META):
+            if f.exists(): f.unlink()
+        for pid in idx["order"]:
+            key = json.loads(pathlib.Path(f"patterns/{pid}.json").read_text(encoding="utf-8"))["src"]
+            if key not in srcs: print(f"건너뜀: {pid} (원본 {key} 경로가 없음)"); continue
+            add(srcs[key], f"patterns/{pid}.json")
     elif cmd == "list": show()
     elif cmd == "fill": fill(sys.argv[2], sys.argv[3])
     else: print(__doc__)

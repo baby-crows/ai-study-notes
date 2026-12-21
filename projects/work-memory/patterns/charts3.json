@@ -1,0 +1,110 @@
+{
+ "id": "charts3",
+ "page": 30,
+ "src": "a",
+ "name": "막대 차트 3개 나란히 (지표 3개 × 대상 3개)",
+ "use_when": "같은 대상 3개를 서로 다른 지표 3개로 비교해 '첫 번째 대상이 모든 지표에서 앞선다/뒤진다'를 보일 때. 첫 번째 막대만 파란색으로 강조되므로 주인공을 첫 범주에 둔다.",
+ "not_for": "지표가 하나뿐일 때, 대상이 3개가 아닐 때, 추이(시간)일 때, 숫자의 출처가 없을 때",
+ "slots": {
+  "title": {
+   "shape": 2,
+   "max": 60,
+   "desc": "결론 문장"
+  },
+  "chart1_title": {
+   "shape": 12,
+   "max": 22,
+   "desc": "1번째 지표 이름과 단위"
+  },
+  "chart2_title": {
+   "shape": 63,
+   "max": 22,
+   "desc": "2번째 지표 이름과 단위"
+  },
+  "chart3_title": {
+   "shape": 104,
+   "max": 22,
+   "desc": "3번째 지표 이름과 단위"
+  },
+  "chart1": {
+   "shape": 130,
+   "type": "chart",
+   "categories": 3,
+   "series": 1,
+   "desc": "1번째 지표의 값 3개"
+  },
+  "chart2": {
+   "shape": 137,
+   "type": "chart",
+   "categories": 3,
+   "series": 1,
+   "desc": "2번째 지표의 값 3개"
+  },
+  "chart3": {
+   "shape": 140,
+   "type": "chart",
+   "categories": 3,
+   "series": 1,
+   "desc": "3번째 지표의 값 3개"
+  },
+  "c1_label1": {
+   "shape": 14,
+   "max": 8,
+   "desc": "1번째 차트 1번째 막대 이름"
+  },
+  "c1_label2": {
+   "shape": 26,
+   "max": 8,
+   "desc": "1번째 차트 2번째 막대 이름"
+  },
+  "c1_label3": {
+   "shape": 29,
+   "max": 8,
+   "desc": "1번째 차트 3번째 막대 이름"
+  },
+  "c2_label1": {
+   "shape": 65,
+   "max": 8,
+   "desc": "2번째 차트 1번째 막대 이름"
+  },
+  "c2_label2": {
+   "shape": 66,
+   "max": 8,
+   "desc": "2번째 차트 2번째 막대 이름"
+  },
+  "c2_label3": {
+   "shape": 67,
+   "max": 8,
+   "desc": "2번째 차트 3번째 막대 이름"
+  },
+  "c3_label1": {
+   "shape": 97,
+   "max": 8,
+   "desc": "3번째 차트 1번째 막대 이름"
+  },
+  "c3_label2": {
+   "shape": 98,
+   "max": 8,
+   "desc": "3번째 차트 2번째 막대 이름"
+  },
+  "c3_label3": {
+   "shape": 99,
+   "max": 8,
+   "desc": "3번째 차트 3번째 막대 이름"
+  },
+  "footnote": {
+   "shape": 62,
+   "max": 120,
+   "desc": "각주(지표 정의)",
+   "required": false
+  },
+  "source": {
+   "shape": 61,
+   "max": 60,
+   "desc": "자료: ..."
+  }
+ },
+ "drop": [
+  88
+ ]
+}
