@@ -42,22 +42,22 @@
       "date": null
     },
     "cloud-1": {
-      "title": "연습 저장소로 클라우드 세션 하나 시작해 PR 받아보기",
+      "title": "STEP 1–2: 첫 세션으로 브랜치·diff 확인하고, 기본 환경에서 되는 것/막히는 것 표 받기",
       "done": false,
       "date": null
     },
     "cloud-2": {
-      "title": "내 환경을 새로 만들어 setup script(도구 설치 + ~/.claude/CLAUDE.md 작성)를 넣고, /context로 적용 확인하기",
+      "title": "STEP 3: study 환경 만들고 shellcheck·환경 변수·~/.claude/CLAUDE.md 적용을 /context로 확인",
       "done": false,
       "date": null
     },
     "cloud-3": {
-      "title": "Limited에서 Allowed domains에 도메인 하나를 추가한 뒤, 추가 전후로 curl 결과(403 → 성공) 비교하기",
+      "title": "STEP 4–5: Allowed domains 추가 전후 403 → 200 비교, 두 번째 세션에서 캐시 확인",
       "done": false,
       "date": null
     },
     "cloud-4": {
-      "title": "claude --cloud로 작업을 보내고 -p ... --cloud &lt;id&gt;로 후속 지시를 넣은 뒤 claude --teleport로 터미널에서 이어받기",
+      "title": "STEP 6: claude --cloud로 보내고 -p ... --cloud <id>로 후속 지시, claude --teleport로 가져오기",
       "done": false,
       "date": null
     },
@@ -138,6 +138,146 @@
     },
     "verify-1": {
       "title": "결과물 하나를 검토 전용 에이전트에게 따로 검토시켜보기",
+      "done": false,
+      "date": null
+    },
+    "adv-a1": {
+      "title": "A1: CLAUDE.md A/B 결과를 notes/claude-md-ab.md에 숫자로 남김",
+      "done": false,
+      "date": null
+    },
+    "adv-a2": {
+      "title": "A2: instructions.jsonl에서 session_start → path_glob_match 순서 확인",
+      "done": false,
+      "date": null
+    },
+    "adv-a3": {
+      "title": "A3: 암호 단어로 메모리 파일 4종 로드 시점 표 완성",
+      "done": false,
+      "date": null
+    },
+    "adv-a4": {
+      "title": "A4: SessionStart(compact) 훅으로 컴팩션 후 상태 재주입",
+      "done": false,
+      "date": null
+    },
+    "adv-a5": {
+      "title": "A5: Korean Mentor output style 만들고 default와 비교",
+      "done": false,
+      "date": null
+    },
+    "adv-a6": {
+      "title": "A6: 직접 만든 statusline에 컨텍스트 %와 비용 표시",
+      "done": false,
+      "date": null
+    },
+    "adv-b1": {
+      "title": "B1: /release-notes 개수가 count.py와 일치",
+      "done": false,
+      "date": null
+    },
+    "adv-b2": {
+      "title": "B2: 리뷰어가 심은 버그 몇 개 잡았는지 + 판정 로그",
+      "done": false,
+      "date": null
+    },
+    "adv-b3": {
+      "title": "B3: /repo-report로 SVG 카드 생성, 숫자 검증",
+      "done": false,
+      "date": null
+    },
+    "adv-b4": {
+      "title": "B4: fail-closed 확인 + deny로 셸 우회 막기",
+      "done": false,
+      "date": null
+    },
+    "adv-b5": {
+      "title": "B5: 파이프 버그 고친 Stop 게이트, 손 테스트 3종",
+      "done": false,
+      "date": null
+    },
+    "adv-b6": {
+      "title": "B6: 자동 포맷 + 알림 훅",
+      "done": false,
+      "date": null
+    },
+    "adv-b7": {
+      "title": "B7: 내 MCP 서버, 도구별 권한 분리",
+      "done": false,
+      "date": null
+    },
+    "adv-b8": {
+      "title": "B8: study-kit 플러그인 validate → install → 다른 저장소에서 실행",
+      "done": false,
+      "date": null
+    },
+    "adv-b9": {
+      "title": "B9: 남의 플러그인 평가, KIT.md에 결정 기록",
+      "done": false,
+      "date": null
+    },
+    "adv-c1": {
+      "title": "C1: dontAsk 1차/2차 비교표 (permission_denials)",
+      "done": false,
+      "date": null
+    },
+    "adv-c2": {
+      "title": "C2: pre-commit 리뷰어 4가지 경우 표",
+      "done": false,
+      "date": null
+    },
+    "adv-c3": {
+      "title": "C3: 팬아웃 결과 합치기 + 합계 비용",
+      "done": false,
+      "date": null
+    },
+    "adv-c4": {
+      "title": "C4: 워크트리 2개 병렬 → 머지 → 정리",
+      "done": false,
+      "date": null
+    },
+    "adv-c5": {
+      "title": "C5: GitHub Actions로 @claude PR + 리뷰 (개인 연습 저장소)",
+      "done": false,
+      "date": null
+    },
+    "adv-c6": {
+      "title": "C6: /goal vs Stop 훅, test/ diff 0 확인",
+      "done": false,
+      "date": null
+    },
+    "adv-c7": {
+      "title": "C7: 심은 버그 탐지율 표",
+      "done": false,
+      "date": null
+    },
+    "adv-c8": {
+      "title": "C8: 모델·effort·맥락 비용 표",
+      "done": false,
+      "date": null
+    },
+    "adv-d1": {
+      "title": "D1: 30줄 루프 + trace.jsonl, 도구 추가 시 루프 diff 0",
+      "done": false,
+      "date": null
+    },
+    "adv-d2": {
+      "title": "D2: 권한 규칙 표를 내 하네스와 실제 settings 둘 다에서 확인",
+      "done": false,
+      "date": null
+    },
+    "adv-d3": {
+      "title": "D3: stream-json 도구 순서 ↔ D1 trace 대응표",
+      "done": false,
+      "date": null
+    },
+    "adv-d4": {
+      "title": "D4: 서브에이전트 맥락 격리 수치 비교",
+      "done": false,
+      "date": null
+    },
+    "adv-d5": {
+      "title": "D5: 설정 우선순위 표 완성",
       "done": false,
       "date": null
     }
