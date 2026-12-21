@@ -1,0 +1,95 @@
+{
+  "updated": "2026-12-21",
+  "items": {
+    "basics-1": {
+      "title": "이 폴더에서 \"이 프로젝트 구조를 읽고 3줄로 요약해줘\"를 시켜보기",
+      "done": false,
+      "date": null
+    },
+    "prompt-1": {
+      "title": "평소 요청 하나를 \"파일 지정 + 완료 기준 + 범위 제한\" 형태로 다시 써서 시켜보기",
+      "done": false,
+      "date": null
+    },
+    "claudemd-1": {
+      "title": "/init으로 이 폴더의 CLAUDE.md 만들기",
+      "done": false,
+      "date": null
+    },
+    "claudemd-2": {
+      "title": "자주 반복해서 말하던 지시 3개를 CLAUDE.md에 적기",
+      "done": false,
+      "date": null
+    },
+    "permissions-1": {
+      "title": "플랜 모드로 작업 하나를 시키고, 계획을 한 번 수정한 뒤 승인해보기",
+      "done": false,
+      "date": null
+    },
+    "git-1": {
+      "title": "민감 자료 없는 연습 폴더에서 git init → 첫 커밋",
+      "done": false,
+      "date": null
+    },
+    "git-2": {
+      "title": "Claude에게 \"브랜치 만들고 수정하고 커밋해줘\" 시켜보기",
+      "done": false,
+      "date": null
+    },
+    "git-3": {
+      "title": "(허용된 호스트가 있다면) push 하고 PR 만들어보기",
+      "done": false,
+      "date": null
+    },
+    "cloud-1": {
+      "title": "연습 저장소로 클라우드 세션 하나 시작해 PR 받아보기",
+      "done": false,
+      "date": null
+    },
+    "agents-1": {
+      "title": "기존 에이전트 파일 2개를 열어 구조 읽어보기",
+      "done": false,
+      "date": null
+    },
+    "agents-2": {
+      "title": "읽기 전용 \"검토자\" 에이전트를 하나 만들어 써보기",
+      "done": false,
+      "date": null
+    },
+    "agents-3": {
+      "title": "서브에이전트 2개 이상을 병렬로 돌려보기",
+      "done": false,
+      "date": null
+    },
+    "skills-1": {
+      "title": "세 번 이상 반복한 작업 하나를 골라 스킬로 만들기",
+      "done": false,
+      "date": null
+    },
+    "mcp-1": {
+      "title": "커넥터 2개를 엮는 요청 하나 해보기 (예: Slack + 파일 정리)",
+      "done": false,
+      "date": null
+    },
+    "automation-1": {
+      "title": "훅 하나 설정해보기 (예: 작업 종료 알림)",
+      "done": false,
+      "date": null
+    },
+    "automation-2": {
+      "title": "예약 작업 하나 등록해보기",
+      "done": false,
+      "date": null
+    },
+    "context-1": {
+      "title": "긴 세션에서 /context로 사용량 확인 후 /compact 해보기",
+      "done": false,
+      "date": null
+    },
+    "verify-1": {
+      "title": "결과물 하나를 검토 전용 에이전트에게 따로 검토시켜보기",
+      "done": false,
+      "date": null
+    }
+  }
+}
