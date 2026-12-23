@@ -1,32 +1,32 @@
 {
-  "last_changelog_version": "2.1.353",
-  "last_checked": "2026-12-21",
+  "last_changelog_version": "2.1.356",
+  "last_checked": "2026-12-23",
   "changelog_url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
   "watched_docs": [
     {
       "url": "https://code.claude.com/docs/en/claude-code-on-the-web",
       "chapter": "06, LAB",
-      "sha256": "73ed50d902ee7f5c5f7ad44dd90a2edc98cd22cfbffb4e19f55db58679963cc2"
+      "sha256": "deb26d0d832413296a73a446d567cb91a8d186dc423da9ae9dd83939911a8cec"
     },
     {
       "url": "https://code.claude.com/docs/en/cloud-environments",
       "chapter": "06",
-      "sha256": "388aa05dbb643a6fff0089e62d076db87e2c0b3443e9e0fb49372eeedc675246"
+      "sha256": "edc00f16c27421c77eb06c0be8bae03d575f2a09ddb6404fbd7809287797837a"
     },
     {
       "url": "https://code.claude.com/docs/en/mobile",
       "chapter": "LAB",
-      "sha256": "c1dcc2f3ea5f9a70cec132dfa49f6e11a3ff1b1d1fb178512410ceb728739be8"
+      "sha256": "38216eb8f2b5794d66f2fcff192032b7e149537e767bf2249f16712b63008761"
     },
     {
       "url": "https://code.claude.com/docs/en/hooks",
       "chapter": "10",
-      "sha256": "1a7ebafa5e81a422f1763be45ad5bc7f79cdcecef125f1726dcfd9e5f3166b62"
+      "sha256": "f5dee278129a78283263fdd8115914ac9d0b2a3a5f70093a2f34e1d347f69055"
     },
     {
       "url": "https://code.claude.com/docs/en/routines",
       "chapter": "10",
-      "sha256": "6659efaed68cc4d467e85b92a2f458695e3f548ec4c5a22ca8b0e0a24f7d52b5"
+      "sha256": "7810b61ac1145942a63f11b3745ab258a6289c511d152201faaf4b85854f8256"
     },
     {
       "url": "https://code.claude.com/docs/en/desktop-scheduled-tasks",
@@ -36,27 +36,44 @@
     {
       "url": "https://code.claude.com/docs/en/sub-agents",
       "chapter": "07",
-      "sha256": "83365c08279bb13f386308d6272da8fba8529b3490b5b99db6248dc644d5ba32"
+      "sha256": "02a5dfd79e92ad89f6c24b9409ac5580075fe1861dcf4522565e7ee8419e03c5"
     },
     {
       "url": "https://code.claude.com/docs/en/skills",
       "chapter": "08",
-      "sha256": "7af61d2cbe42bc42b314426ddf04cb15d352b84cf4274bcb536673d3173e642c"
+      "sha256": "d6488dd722900ad86c403c8e276a272e35220aab835ab2060ca97d9398c1a999"
     },
     {
       "url": "https://code.claude.com/docs/en/mcp",
       "chapter": "09",
-      "sha256": "0a0a34dd2a6d6d09dbd4a0dad2fb1590763a201646e701c339b9f21cd84a6bf7"
+      "sha256": "b751131fc9e1525de33a9a43650be09287921fac8bdfd8e2822cc798e30fc758"
     },
     {
       "url": "https://code.claude.com/docs/en/memory",
       "chapter": "03",
-      "sha256": "03c3e8f51ccfd98ba3c7f3a5e8ebd8340de232e48f9d44e6cb939a2c7921493f"
+      "sha256": "2656c9974f6c015a67e828d6b44e14378d19e0ddf03629b9bb277370d97a686c"
     },
     {
       "url": "https://code.claude.com/docs/en/permission-modes",
       "chapter": "04",
-      "sha256": "8cb44b199a58e0d348a4d9711a7b948fe839ff97de4454cf47909d060f93bab9"
+      "sha256": "dd6ba78066cd9bb9ca14683400f95b7a14fc1e6bab04239f946bdd8e16f18632"
     }
+  ],
+  "pending_translation": [
+    "2.1.354",
+    "2.1.355",
+    "2.1.356"
+  ],
+  "pending_doc_review": [
+    "https://code.claude.com/docs/en/claude-code-on-the-web",
+    "https://code.claude.com/docs/en/cloud-environments",
+    "https://code.claude.com/docs/en/hooks",
+    "https://code.claude.com/docs/en/mcp",
+    "https://code.claude.com/docs/en/memory",
+    "https://code.claude.com/docs/en/mobile",
+    "https://code.claude.com/docs/en/permission-modes",
+    "https://code.claude.com/docs/en/routines",
+    "https://code.claude.com/docs/en/skills",
+    "https://code.claude.com/docs/en/sub-agents"
   ]
 }
