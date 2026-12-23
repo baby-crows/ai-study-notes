@@ -1,5 +1,5 @@
 ---
-description: wiki/를 근거로 PPT를 만든다. 먼저 맥락을 정리하고, 장표 라이브러리에서 내용의 모양에 맞는 패턴을 골라 채운다.
+description: (연습용 샘플) wiki/를 근거로 PPT를 만든다. 먼저 맥락을 정리하고, 장표 라이브러리에서 내용의 모양에 맞는 패턴을 골라 채운다.
 argument-hint: "[주제] [누가 읽는지] [장수]"
 disable-model-invocation: true
 allowed-tools: Read Glob Grep Write Bash(python3 scripts/decklib.py *) Bash(python3 scripts/make_deck.py *) Bash(bash scripts/render.sh *)

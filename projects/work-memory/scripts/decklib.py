@@ -7,8 +7,8 @@
   python3 scripts/decklib.py list                               등록된 패턴과 칸(slot)을 본다
   python3 scripts/decklib.py fill <plan.json> <결과.pptx>        계획대로 패턴을 복제해 채운다
 
-라이브러리는 templates/library.pptx + templates/library.json 이고 git에 올라가지 않는다.
-패턴 정의(patterns/*.json)는 git에 있다. 원본 덱만 있으면 rebuild로 라이브러리를 다시 만들 수 있다.
+패턴 정의는 patterns/<id>.json 한 곳에만 둔다. add가 patterns/_index.json의 순서에도 올린다.
+라이브러리(templates/library.pptx + library.json)는 정의와 원본 덱으로 만든 결과물이다. rebuild로 다시 만들 수 있다.
 등록할 때 칸으로 지정하지 않은 글자는 전부 지우고 그림은 뺀다(원본 내용이 남지 않게).
 """
 import copy, json, pathlib, re, sys
@@ -209,6 +209,11 @@ def add(src_path, spec_path):
     sanitize(str(LIB))
     spec["index"] = len(meta["patterns"]); spec.pop("page", None)
     meta["patterns"].append(spec); META.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    ix = pathlib.Path("patterns/_index.json")                               # 정의 목록에도 올린다(rebuild 순서)
+    if pathlib.Path(spec_path).resolve().parent == ix.parent.resolve():
+        idx = json.loads(ix.read_text(encoding="utf-8")) if ix.exists() else {"sources": {}, "order": []}
+        if spec["id"] not in idx["order"]:
+            idx["order"].append(spec["id"]); ix.write_text(json.dumps(idx, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"등록: {spec['id']} (칸 {len(spec['slots'])}개, 지운 글자 도형 {cleared}개) → {LIB}")
 
 # ---------- list ----------
@@ -285,7 +290,7 @@ if __name__ == "__main__":
         for f in (LIB, META):
             if f.exists(): f.unlink()
         for pid in idx["order"]:
-            key = json.loads(pathlib.Path(f"patterns/{pid}.json").read_text(encoding="utf-8"))["src"]
+            key = json.loads(pathlib.Path(f"patterns/{pid}.json").read_text(encoding="utf-8")).get("src")
             if key not in srcs: print(f"건너뜀: {pid} (원본 {key} 경로가 없음)"); continue
             add(srcs[key], f"patterns/{pid}.json")
     elif cmd == "list": show()

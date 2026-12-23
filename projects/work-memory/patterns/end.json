@@ -1,8 +1,0 @@
-{
- "id": "end",
- "page": 12,
- "src": "b",
- "name": "끝 장",
- "use_when": "덱의 마지막 장",
- "slots": {}
-}

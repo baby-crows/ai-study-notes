@@ -3,3 +3,4 @@ staging/.*.raw
 .runs/
 quarantine.txt
 templates/
+patterns/
