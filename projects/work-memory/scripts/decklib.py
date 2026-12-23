@@ -5,6 +5,7 @@
   python3 scripts/decklib.py add  <덱.pptx> <패턴정의.json>      장표 하나를 라이브러리에 패턴으로 등록한다
   python3 scripts/decklib.py rebuild a=<덱A.pptx> b=<덱B.pptx>   patterns/의 정의대로 라이브러리를 처음부터 다시 만든다
   python3 scripts/decklib.py list                               등록된 패턴과 칸(slot)을 본다
+  python3 scripts/decklib.py icons                              아이콘 칸에 쓸 수 있는 아이콘 이름과 뜻을 본다
   python3 scripts/decklib.py fill <plan.json> <결과.pptx>        계획대로 패턴을 복제해 채운다
 
 패턴 정의는 patterns/<id>.json 한 곳에만 둔다. add가 patterns/_index.json의 순서에도 올린다.
@@ -158,7 +159,9 @@ def add(src_path, spec_path):
     keep = {str(x) for x in spec.get("keep_text", [])}
     for pic in tree(one).xpath(".//p:pic"):                                 # 그림은 뺀다(사진·로고·화면 캡처)
         pid = pic.xpath("./p:nvPicPr/p:cNvPr/@id")[0]
-        if pid not in {str(x) for x in spec.get("keep_pictures", [])}: pic.getparent().remove(pic)
+        icon = bool(pic.xpath(".//*[local-name()='svgBlip']")) and pic.xpath("./p:nvPicPr/p:cNvPr/@hidden") != ["1"]
+        # 벡터 아이콘(SVG)은 템플릿의 일부로 보고 남긴다. 사진·로고·캡처(비트맵)는 keep_pictures에 적은 것만 남긴다.
+        if not (icon or pid in {str(x) for x in spec.get("keep_pictures", [])}): pic.getparent().remove(pic)
     for el in list(tree(one)):                                              # 눈에 안 보이는 삽입 개체(think-cell 데이터 등)는 뺀다
         if b"oleObj" in __import__("lxml.etree", fromlist=["x"]).tostring(el) and b"c:chart" not in __import__("lxml.etree", fromlist=["x"]).tostring(el): tree(one).remove(el)
     for sid in spec.get("drop", []):
@@ -173,6 +176,7 @@ def add(src_path, spec_path):
     for key, s in spec["slots"].items():
         el = by_id(one, s["shape"])
         if el is None: sys.exit(f"칸 {key}: 도형 {s['shape']}를 찾지 못함")
+        if s.get("type") == "icon": continue
         if s.get("type") == "chart":
             ch = chart_of(one, s["shape"]); d = CategoryChartData(); d.categories = [f"범주{k+1}" for k in range(len(list(ch.plots[0].categories)) or len(list(ch.plots[0].series[0].values)))]
             for ser in ch.plots[0].series: d.add_series("계열", [1] * len(d.categories))
@@ -190,10 +194,14 @@ def add(src_path, spec_path):
         dst = lib.slides.add_slide(lay)
         for el in list(tree(dst)):
             if el.tag.endswith("}sp"): tree(dst).remove(el)
-        rid = {}
+        rid = {}; used = set(re.findall(rb'r:embed="(\w+)"', __import__("lxml.etree", fromlist=["x"]).tostring(tree(one))))
         for rel in one.part.rels.values():
             if any(k in rel.reltype for k in SKIP_REL) or rel.is_external: continue
             if "chart" in rel.reltype: rid[rel.rId] = dst.part.relate_to(copy_chart(lib.part.package, rel.target_part), rel.reltype)
+            elif rel.reltype.endswith("/image") and rel.rId.encode() in used:   # 남긴 그림·아이콘 파일도 같이 옮긴다
+                tp = rel.target_part; ext = str(tp.partname).rsplit(".", 1)[-1]
+                from pptx.opc.package import Part
+                rid[rel.rId] = dst.part.relate_to(Part(lib.part.package.next_partname("/ppt/media/image%d." + ext), tp.content_type, lib.part.package, tp.blob), rel.reltype)
         for el in tree(one):
             if el.tag.endswith("}nvGrpSpPr") or el.tag.endswith("}grpSpPr"): continue
             new = copy.deepcopy(el)
@@ -224,7 +232,24 @@ def show():
         for k, s in p["slots"].items():
             lim = f"{s.get('max', '?')}자" + (f" × {s['lines']}줄 이내" if s.get("type") == "list" else "")
             if s.get("type") == "chart": lim = f"차트: 범주 {s['categories']}개, 계열 {s['series']}개"
+            if s.get("type") == "icon": lim = "아이콘 이름"
             print(f"  - {k} ({'필수' if s.get('required', True) else '선택'}, {lim}): {s.get('desc', '')}")
+
+# ---------- 아이콘 ----------
+IC = pathlib.Path("icons")
+def ICONS(): return json.loads((IC / "_index.json").read_text(encoding="utf-8")) if (IC / "_index.json").exists() else {}
+def set_icon(slide, pic, name, color):
+    """그림 도형의 SVG를 icons/<name>.svg로 바꾼다. 자리·크기는 그대로, 색은 칸에 정해 둔 색으로 맞춘다."""
+    svg = (IC / f"{name}.svg").read_text(encoding="utf-8")
+    if color: svg = re.sub(r"#[0-9A-Fa-f]{6}\b", "#" + color, svg)
+    from pptx.opc.package import Part
+    pkg = slide.part.package
+    rid = slide.part.relate_to(Part(pkg.next_partname("/ppt/media/image%d.svg"), "image/svg+xml", pkg, svg.encode("utf-8")), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image")
+    for b in pic.xpath(".//*[local-name()='svgBlip']"): b.set(R + "embed", rid)
+    for b in pic.xpath(".//a:blip"):
+        if b.get(R + "embed"): del b.attrib[R + "embed"]                     # 예전 그림의 대체 이미지는 끊는다
+def show_icons():
+    for k, v in ICONS().items(): print(f"  {k}: {v}")
 
 # ---------- fill ----------
 def fill(plan_path, out_path):
@@ -239,6 +264,9 @@ def fill(plan_path, out_path):
             if k == "source" and s.get("source"): continue
             if v is None:
                 if sl.get("required", True): errs.append(f"{n}장({p['id']}): 필수 칸 {k}가 비었음")
+                continue
+            if sl.get("type") == "icon":
+                if v not in ICONS(): errs.append(f"{n}장: {k}에 없는 아이콘 {v} (python3 scripts/decklib.py icons)")
                 continue
             if sl.get("type") == "chart":
                 if len(v["categories"]) != sl["categories"] or len(v["series"]) != sl["series"]:
@@ -262,6 +290,7 @@ def fill(plan_path, out_path):
                 for sid in [d["shape"]] + d.get("with", []):               # 안 쓰는 선택 칸은 딸린 도형과 함께 지운다
                     e = by_id(sl, sid)
                     if e is not None: e.getparent().remove(e)
+            elif d.get("type") == "icon": set_icon(sl, el, v, d.get("color"))
             elif d.get("type") == "chart":
                 data = CategoryChartData(); data.categories = v["categories"]
                 for ser in v["series"]: data.add_series(ser["name"], ser["values"])
@@ -294,5 +323,6 @@ if __name__ == "__main__":
             if key not in srcs: print(f"건너뜀: {pid} (원본 {key} 경로가 없음)"); continue
             add(srcs[key], f"patterns/{pid}.json")
     elif cmd == "list": show()
+    elif cmd == "icons": show_icons()
     elif cmd == "fill": fill(sys.argv[2], sys.argv[3])
     else: print(__doc__)
